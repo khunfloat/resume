@@ -1,26 +1,37 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-input: var(--input);
+  --color-accent: var(--accent);
+  --color-selected: var(--selected);
+  --color-sidebar-border: var(--sidebar-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #212121; /* main page */
+  --foreground: #ffffff;
+  --muted-foreground: #afafaf;
+
+  --sidebar: #181818;
+  --card: #171717;
+  --input: #303030;
+
+  --accent: #424242; /* hover / highlight */
+  --selected: #242424; /* selected state */
+  --sidebar-border: #242424; /* selected state */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

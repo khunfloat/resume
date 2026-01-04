@@ -1,15 +1,14 @@
+import { AppSidebar } from "@/components/app-sidebar";
+import { Header } from "@/components/header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["300", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -24,10 +23,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${inter.variable} antialiased dark bg-background`}>
+        <SidebarProvider>
+          <AppSidebar />
+          <SidebarInset className="relative flex flex-col h-svh">
+            <Header />
+
+            {/* scrollable area */}
+            <div className="flex-1 overflow-y-auto pb-32">{children}</div>
+          </SidebarInset>
+        </SidebarProvider>
       </body>
     </html>
   );
